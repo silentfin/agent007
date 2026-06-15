@@ -1,3 +1,4 @@
+import argparse
 import os
 
 from dotenv import load_dotenv
@@ -9,7 +10,12 @@ if api_key is None:
     raise RuntimeError("Gemini API key not found!")
 
 client = genai.Client(api_key=api_key)
-prompt = "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
+
+parser = argparse.ArgumentParser(description="Chatbot")
+parser.add_argument("user_prompt", type=str, help="User prompt")
+args = parser.parse_args()
+prompt = args.user_prompt
+
 response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
